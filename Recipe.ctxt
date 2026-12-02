@@ -1,0 +1,23 @@
+#BlueJ class context
+comment0.target=Recipe
+comment0.text=\r\n\ Write\ a\ description\ of\ class\ Recipe\ here.\r\n\r\n\ @author\ (your\ name)\r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
+comment1.params=
+comment1.target=Recipe()
+comment2.params=
+comment2.target=void\ printRecipeDetails()
+comment2.text=\r\n\ //\ this\ Print\ details\ for\ the\ recipe//\ \r\n
+comment3.params=r
+comment3.target=void\ addRating(double)
+comment3.text=\r\n\ //\ it\ adds\ rating\ to\ ratings\ list//\r\n
+comment4.params=
+comment4.target=double\ getAverageRating()
+comment4.text=\r\n\ //\ this\ calculate\ and\ return\ average\ ratng//\r\n\r\n
+comment5.params=newServings
+comment5.target=void\ scale(int)
+comment5.text=\r\n\ //\ scales\ the\ ingredient\ amount\ based\ on\ the\ servings\ and\ newServings//\r\n\r\n
+comment6.params=t
+comment6.target=boolean\ hasTag(java.lang.String)
+comment6.text=\r\n\ \ //\ checks\ if\ tags\ contains\ "t"//\r\n\r\n
+comment7.params=
+comment7.target=java.lang.String\ getType()
+numComments=8
