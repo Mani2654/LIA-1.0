@@ -3,6 +3,7 @@ import java.util.List;
 
 public class RecipeBook 
  {
+    // RecipeBook
     private String name;
     private String author;
     private int date;
@@ -12,7 +13,7 @@ public class RecipeBook
      * Constructor for RecipeBook
      */
     public RecipeBook(){
-        name = "T";
+        name = null;
         date = 2026;
     }
     /**
@@ -37,13 +38,25 @@ public class RecipeBook
      * listByType - print every Recipe of the chosen type
      */
     public void listByType(String type){
-    
+        int index = 0;
+        while (index > RecipeBook.size()){
+            if (RecipeBook.get(index).getType == type){
+                System.out.println(RecipeBook.get(index));
+            }
+            index++;
+        }
     }
     /**
      * search - find chosen Recipe in RecipeBook
      */
     public void search(String keyword){
-        
+        int index = 0;
+        while (index > RecipeBook.size()){
+            if (RecipeBook.get(index).getName == keyword){
+                System.out.println(RecipeBook.get(index));
+            }
+            index++;
+        }        
     }
     /**
      * printRecipeDetails - print the details of the chosen Recipe
@@ -69,10 +82,13 @@ public class RecipeBook
     public void scaleRecipe(Recipe recipe, int servings){
         
     }
-    /**
+    /*
      * addRecipe - add a Recipe in RecipeBook
-     */
     public void addRecipe(Recipe recipe){
         RecipeBook.add(recipe);
     }
+    public void getRecipe(int index){
+        System.out.println(RecipeBook.get(index));
+    }
+    */
 }
