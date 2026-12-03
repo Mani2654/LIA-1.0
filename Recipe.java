@@ -37,6 +37,14 @@ public abstract class Recipe {
      * // this Print details for the recipe// 
      */
     public void printRecipeDetails(){ 
+        System.out.println("Title: "+ title + "(" + tags + ")");
+        System.out.println("Servings: " + servings);
+        System.out.println("Tags: " + String.join("," , tags));
+        
+    }
+
+    public void addingredient(String ingredient, double ammount){
+        ingredients.add(ingredient);
     }
 
     /**
@@ -50,7 +58,10 @@ public abstract class Recipe {
 
      */
     public double getAverageRating(){
-        return 0.0;
+        if(ratingCount == 0){
+            return 0.0;
+        }
+        return ratingSum / ratingCount;
     }
 
     /**
