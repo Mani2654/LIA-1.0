@@ -1,0 +1,10 @@
+#BlueJ class context
+#Fri Dec 04 12:58:31 EST 2026
+comment0.target=IngredientCategory
+comment0.text=\r\n Enumeration of the categories an ingredient can belong to.\r\n Used by the Recipe class.\r\n\r\n @author (your name)\r\n @version 1.0\r\n
+comment1.params=label
+comment1.target=IngredientCategory(java.lang.String)
+comment1.text=\r\n Creates a category with its readable label.\r\n
+comment2.target=java.lang.String getLabel()
+comment3.target=java.lang.String toString()
+numComments=4

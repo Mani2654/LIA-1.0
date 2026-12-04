@@ -1,10 +1,19 @@
 #BlueJ class context
+#Fri Dec 04 12:58:31 EST 2026
 comment0.target=SeaFood
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ SeaFood\ here.\r\n\r\n\ @author\ (your\ name)\r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
-comment1.params=
+comment0.text=\r\n Write a description of class SeaFood here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
 comment1.target=SeaFood()
-comment2.params=
-comment2.target=java.lang.String\ getType()
-comment3.params=
-comment3.target=boolean\ isShellfish()
-numComments=4
+comment10.params=obj
+comment10.target=boolean equals(java.lang.Object)
+comment2.params=seafoodType freshOrFrozen
+comment2.target=SeaFood(java.lang.String, java.lang.String)
+comment3.target=java.lang.String getSeafoodType()
+comment4.params=seafoodType
+comment4.target=void setSeafoodType(java.lang.String)
+comment5.target=java.lang.String getFreshOrFrozen()
+comment6.params=freshOrFrozen
+comment6.target=void setFreshOrFrozen(java.lang.String)
+comment7.target=java.lang.String getType()
+comment8.target=boolean isShellfish()
+comment9.target=java.lang.String toString()
+numComments=11
