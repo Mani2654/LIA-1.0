@@ -57,9 +57,9 @@ public abstract class Recipe
      */
     public abstract String getType();
 
-    // ---------------------------------------------------------------
-    // Getters and setters
-    // ---------------------------------------------------------------
+    //
+    // these are the Getters and setters
+    // 
 
     public int getId()
     {
