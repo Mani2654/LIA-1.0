@@ -235,10 +235,6 @@ public abstract class Recipe
         return sum;
     }
 
-    // ---------------------------------------------------------------
-    // Recipe behaviour
-    // ---------------------------------------------------------------
-
     /**
      * Adds an ingredient with no amount (0.0, OTHER).
      */
