@@ -4,18 +4,20 @@ public class Menu
 {
     private RecipeBook book = new RecipeBook();
     private Scanner input = new Scanner(System.in);
-
-    public static void main(String[] args)
-    {
-        Menu menu = new Menu();
-        menu.start();
-    }
-
+    private String exitKeyword = "exit";
+    
+    /**
+     * start - Begin the session
+     */
     public void start()
     {
-        int choice = -1;
-        while (choice != 0) {
-            System.out.println();
+        boolean running = true; // Check if menu is running
+        
+        // While the menu is running
+        while (running) { 
+            // Print :
+            System.out.println(); 
+            System.out.println("Please select one of the following actions: ");
             System.out.println("1. Add recipe");
             System.out.println("2. List recipes");
             System.out.println("3. Show details");
@@ -24,74 +26,60 @@ public class Menu
             System.out.println("6. Rate recipe");
             System.out.println("7. Change servings");
             System.out.println("8. Search by title");
-            System.out.println("0. Quit");
-            choice = readInt("Your choice:");
-
-            if (choice == 1) {
-                addRecipe();
-            } else if (choice == 2) {
-                book.listAllRecipes();
-            } else if (choice >= 3 && choice <= 7) {
-                useRecipe(choice);
-            } else if (choice == 8) {
-                book.search(readText("Keyword:"));
-            } else if (choice != 0) {
-                System.out.println("Invalid choice.");
+            System.out.println("Enter: '" + exitKeyword + "' to end the session");
+            
+            String rawChoice = readText("Your choice: "); // Read user input
+            String normalized = rawChoice.trim().toLowerCase(); // Trim and toLowerCase input
+            
+            // If the input is "exit", end the session
+            if (normalized.equals(exitKeyword.trim().toLowerCase())) {
+                running = false;
+            } else {
+                try 
+                {
+                    int choice = Integer.parseInt(normalized); // Input to int
+                    if (choice == 1) {
+                        addRecipe();
+                    } else if (choice == 2) {
+                        book.listAllRecipes();
+                    } else if (choice >= 3 && choice <= 7) {
+                        useRecipe(choice);
+                    } else if (choice == 8) {
+                        book.search(readText("Keyword:"));
+                    } else {
+                        System.out.println("Invalid choice.");
+                    }
+                } catch (NumberFormatException choice) // If choice = this exception, do
+                {
+                    System.out.println("Invalid choice.");
+                }
             }
         }
-        System.out.println("Goodbye!");
+        exitMenu();
     }
-
+    
+    /**
+     * addrecipe - Add a Recipe to the RecipeBook
+     */
     private void addRecipe()
-    {
-        int type = readInt("1 = Vegan, 2 = Pastry, 3 = Seafood");
+    {   
+        String type = readText("Enter recipe type: vegan/pastry/seafood");
+        String normalizedType = type.trim().toLowerCase();
         Recipe r;
-        boolean askDetails = true;
-        if (type == 1) {
-            int salad = readInt("1 = Caesar, 2 = Potato, 3 = Caprese, 4 = Empty");
-            Vegan v = new Vegan();
-            if (salad == 1) {
-                v.loadCaesarSalad();
-                askDetails = false;
-            } else if (salad == 2) {
-                v.loadPotatoSalad();
-                askDetails = false;
-            } else if (salad == 3) {
-                v.loadCapreseSalad();
-                askDetails = false;
-            }
-            r = v;
-        } else if (type == 2) {
-            r = new Paestries();
-        } else if (type == 3) {
-            int fish = readInt("1 = Shrimp, 2 = Salmon, 3 = Crab, 4 = Other");
-            int fresh = readInt("1 = Fresh, 2 = Frozen");
-            String state = "Fresh";
-            if (fresh == 2) {
-                state = "Frozen";
-            }
-
-            if (fish == 1) {
-                r = new SeaFood("Garlic Shrimp", 2, "Shrimp", state);
-                askDetails = false;
-            } else if (fish == 2) {
-                r = new SeaFood("Baked Salmon", 2, "Salmon", state);
-                askDetails = false;
-            } else if (fish == 3) {
-                r = new SeaFood("Buttered Crab", 2, "Crab", state);
-                askDetails = false;
-            } else {
-                String kind = readText("Kind of seafood:");
-                r = new SeaFood(kind, state);
-            }
+        if (normalizedType.equals("vegan")) {
+            r = new Vegan();
+        } else if (normalizedType.equals("pastry")) {
+            r = new Pastries();
+        } else if (normalizedType.equals("seafood")) {
+            String kind = readText("What kind?: Shrimp/Salmon/Crab");
+            String state = readText("Fresh or Frozen?:");
+            r = new SeaFood(kind, state);
         } else {
             System.out.println("Invalid type.");
             return;
         }
-        if (askDetails) {
-            r.setTitle(readText("Title:"));
-            r.setServings(readInt("Servings:"));
-        }
+        r.setTitle(readText("Recipe name:"));
+        r.setServings(readInt("Servings:"));
         book.addRecipe(r);
         System.out.println("Recipe added with id " + r.getId());
     }
@@ -119,13 +107,19 @@ public class Menu
             r.scale(readInt("New servings:"));
         }
     }
-
+    
+    /**
+     * readText - Read Strings
+     */
     private String readText(String question)
     {
-        System.out.println(question);
+        System.out.print(question);
         return input.nextLine();
     }
 
+    /**
+     * readInt - Read Integers
+     */
     private int readInt(String question)
     {
         System.out.println(question);
@@ -137,7 +131,10 @@ public class Menu
         input.nextLine(); // removes the Enter key
         return number;
     }
-
+    
+    /**
+     * readDouble - read Doubles
+     */
     private double readDouble(String question)
     {
         System.out.println(question);
@@ -148,5 +145,23 @@ public class Menu
         double number = input.nextDouble();
         input.nextLine();
         return number;
+    }
+    
+    /**
+     * exitMenu - Ends the session and asks if user wants to try again.
+     */
+    private void exitMenu()
+    {
+        System.out.println("Current session ended");
+        String rawChoice = readText("Would you like to start a new session?: Y/N ");
+        String normalized = rawChoice.trim().toLowerCase();
+        
+        if (normalized.equals("yes") || normalized.equals("y")) {
+            start();
+        } else if (normalized.equals("no") || normalized.equals("n")) {
+            System.out.println("...");
+        } else {
+            System.out.println("Invalid answer...");
+        }
     }
 }
