@@ -27,10 +27,10 @@ public class Menu
             System.out.println("7. Change servings");
             System.out.println("8. Search by title");
             System.out.println("Enter: '" + exitKeyword + "' to end the session");
-            System.out.println("Your choice: ");
+            System.out.print("Your choice: ");
                         
-            String rawChoice = input.nextLine(); // Read user input
-            System.out.print(rawChoice);
+            String rawChoice = input.next(); // Read user input
+            input.nextLine();
             
             String normalized = rawChoice.trim().toLowerCase(); // Trim and toLowerCase input
             
