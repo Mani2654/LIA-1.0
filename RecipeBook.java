@@ -1,94 +1,48 @@
 import java.util.ArrayList;
-import java.util.List;
 
-public class RecipeBook 
- {
-    // RecipeBook
-    private String name;
-    private String author;
-    private int date;
-    private List<Recipe> RecipeBook = new ArrayList<>();
-    
-    /**
-     * Constructor for RecipeBook
-     */
-    public RecipeBook(){
-        name = null;
-        date = 2026;
+public class RecipeBook
+{
+    private ArrayList<Recipe> recipes = new ArrayList<Recipe>();
+
+    public void addRecipe(Recipe recipe)
+    {
+        recipes.add(recipe);
     }
-    /**
-     * printBook - print details of RecipeBook
-     */
-    public void printBookDetails(){   
-        System.out.println(name);        
-        System.out.println("Created by: " + author);
-        System.out.println(date);
+
+    // Returns null if no recipe has this id
+    public Recipe getRecipe(int id)
+    {
+        for (Recipe r : recipes) {
+            if (r.getId() == id) {
+                return r;
+            }
+        }
+        return null;
     }
-    /**
-     * listAllRecipes - print every Recipe in RecipeBook
-     */
-    public void listAllRecipes(){
-        int index = 0;
-        while (index > RecipeBook.size()){
-            System.out.print(RecipeBook.get(index));
-            index++;
+
+    public void printOne(Recipe r)
+    {
+        System.out.println(r.getId() + ". " + r.getTitle() + " (" + r.getType()
+            + "), rating: " + r.getAverageRating());
+    }
+
+    public void listAllRecipes()
+    {
+        if (recipes.size() == 0) {
+            System.out.println("No recipes yet.");
+        }
+        for (Recipe r : recipes) {
+            printOne(r);
         }
     }
-    /**
-     * listByType - print every Recipe of the chosen type
-     */
-    public void listByType(String type){
-        int index = 0;
-        while (index > RecipeBook.size()){
-            if (RecipeBook.get(index).getType == type){
-                System.out.println(RecipeBook.get(index));
+
+    public void search(String keyword)
+    {
+        for (Recipe r : recipes) {
+            if (r.getTitle().toLowerCase().contains(keyword.toLowerCase())) {
+                printOne(r);
             }
-            index++;
         }
+        System.out.println("End of search.");
     }
-    /**
-     * search - find chosen Recipe in RecipeBook
-     */
-    public void search(String keyword){
-        int index = 0;
-        while (index > RecipeBook.size()){
-            if (RecipeBook.get(index).getName == keyword){
-                System.out.println(RecipeBook.get(index));
-            }
-            index++;
-        }        
-    }
-    /**
-     * printRecipeDetails - print the details of the chosen Recipe
-     */
-    public void printRecipeDetails(){
-        
-    }
-    /**
-     * rateRecipe - set rating of chosen Recipe
-     */
-    public void rateRecipe(double rating){
-        
-    }
-    /**
-     * listTopRate - list every Recipe in Recipe by rating
-     */
-    public void listTopRated(){
-        
-    }
-    /**
-     * scaleRecipe - ???
-     */
-    public void scaleRecipe(Recipe recipe, int servings){
-        
-    }
-    /*
-     * addRecipe - add a Recipe in RecipeBook
-    public void addRecipe(Recipe recipe){
-        RecipeBook.add(recipe);
-    }
-    public void getRecipe(int index){
-        System.out.println(RecipeBook.get(index));
-    }
-    */
 }
