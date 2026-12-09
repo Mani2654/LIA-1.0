@@ -46,20 +46,52 @@ public class Menu
     {
         int type = readInt("1 = Vegan, 2 = Pastry, 3 = Seafood");
         Recipe r;
+        boolean askDetails = true;
         if (type == 1) {
-            r = new Vegan();
+            int salad = readInt("1 = Caesar, 2 = Potato, 3 = Caprese, 4 = Empty");
+            Vegan v = new Vegan();
+            if (salad == 1) {
+                v.loadCaesarSalad();
+                askDetails = false;
+            } else if (salad == 2) {
+                v.loadPotatoSalad();
+                askDetails = false;
+            } else if (salad == 3) {
+                v.loadCapreseSalad();
+                askDetails = false;
+            }
+            r = v;
         } else if (type == 2) {
             r = new Paestries();
         } else if (type == 3) {
-            String kind = readText("Kind of seafood:");
-            String state = readText("Fresh or Frozen:");
-            r = new SeaFood(kind, state);
+            int fish = readInt("1 = Shrimp, 2 = Salmon, 3 = Crab, 4 = Other");
+            int fresh = readInt("1 = Fresh, 2 = Frozen");
+            String state = "Fresh";
+            if (fresh == 2) {
+                state = "Frozen";
+            }
+
+            if (fish == 1) {
+                r = new SeaFood("Garlic Shrimp", 2, "Shrimp", state);
+                askDetails = false;
+            } else if (fish == 2) {
+                r = new SeaFood("Baked Salmon", 2, "Salmon", state);
+                askDetails = false;
+            } else if (fish == 3) {
+                r = new SeaFood("Buttered Crab", 2, "Crab", state);
+                askDetails = false;
+            } else {
+                String kind = readText("Kind of seafood:");
+                r = new SeaFood(kind, state);
+            }
         } else {
             System.out.println("Invalid type.");
             return;
         }
-        r.setTitle(readText("Title:"));
-        r.setServings(readInt("Servings:"));
+        if (askDetails) {
+            r.setTitle(readText("Title:"));
+            r.setServings(readInt("Servings:"));
+        }
         book.addRecipe(r);
         System.out.println("Recipe added with id " + r.getId());
     }

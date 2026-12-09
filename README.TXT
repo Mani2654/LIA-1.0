@@ -10,10 +10,11 @@ VERSION or DATE: 1.0 - December 2026
 HOW TO START THIS PROJECT:
 1. Open the project in BlueJ.
 2. Click "Compile" to compile all classes.
-3. Right-click RecipeBook and run void main(String[] args) to open the text menu.
-4. Right-click SeaFoodTest, VeganTest, or RecipeTest and click "Test All" to run the tests.
+3. right click on the Menu class to start the menu prompt 
+4, all methods revolve around you first adding a recipe which gives you the tags that
+   then ask for you to choose a specific title with a number, upon selecting the id the all the methods now require you to use the id you created to 
+   give you the details.
 
-AUTHORS: Arsham Elahi and team
+AUTHORS: Arsham Elahi, Emmanuel Emejulu, Ding
 USER INSTRUCTIONS:
-- Run the main method to use the text menu in the terminal window.
-- Choose a menu option to view sample recipes, check ingredients and steps, or add new recipes.
+- Run the menu method to use the text menu prompt that pops up(might need to click certain numbers for the method to show up)
