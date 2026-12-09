@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=RecipeTest
+comment0.text=\r\n\ Tests\ the\ methods\ inherited\ from\ Recipe\ by\ using\ a\ Vegan\ recipe.\r\n
+comment1.params=
+comment1.target=void\ testDefaultValues()
+comment2.params=
+comment2.target=void\ testAddRatingAndAverage()
+comment3.params=
+comment3.target=void\ testAddIngredientAndTag()
+numComments=4
