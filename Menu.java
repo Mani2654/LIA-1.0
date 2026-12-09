@@ -27,8 +27,11 @@ public class Menu
             System.out.println("7. Change servings");
             System.out.println("8. Search by title");
             System.out.println("Enter: '" + exitKeyword + "' to end the session");
+            System.out.println("Your choice: ");
+                        
+            String rawChoice = input.nextLine(); // Read user input
+            System.out.print(rawChoice);
             
-            String rawChoice = readText("Your choice: "); // Read user input
             String normalized = rawChoice.trim().toLowerCase(); // Trim and toLowerCase input
             
             // If the input is "exit", end the session
@@ -113,7 +116,7 @@ public class Menu
      */
     private String readText(String question)
     {
-        System.out.print(question);
+        System.out.println(question);
         return input.nextLine();
     }
 
